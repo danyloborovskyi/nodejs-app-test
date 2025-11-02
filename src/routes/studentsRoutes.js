@@ -1,52 +1,39 @@
-// import { Router } from 'express';
-// import {
-//   getStudents,
-//   getStudentById,
-//   createStudent,
-//   deleteStudent,
-//   updateStudent,
-// } from '../controllers/studentsController.js';
-
-// const router = Router();
-
-// router.get('/students', getStudents);
-// router.get('/students/:studentId', getStudentById);
-// router.post('/students', createStudent);
-// router.delete('/students/:studentId', deleteStudent);
-// router.patch('/students/:studentId', updateStudent);
-
-// export default router;
-
 import { Router } from 'express';
 import { celebrate } from 'celebrate';
-
 import {
+  getStudents,
   getStudentById,
+  createStudent,
   deleteStudent,
   updateStudent,
-  getStudents,
 } from '../controllers/studentsController.js';
 import {
+  createStudentSchema,
+  getStudentsSchema,
   studentIdParamSchema,
   updateStudentSchema,
-  getStudentsSchema,
 } from '../validations/studentsValidation.js';
+
+// 1. Імпортуємо middleware
+import { authenticate } from '../middleware/authenticate.js';
 
 const router = Router();
 
-router.get('/students', celebrate(getStudentsSchema), getStudents);
+// 2. Додаємо middleware до всіх шляхів, що починаються з /students
+router.use('/students', authenticate);
 
+router.get('/students', celebrate(getStudentsSchema), getStudents);
 router.get(
   '/students/:studentId',
   celebrate(studentIdParamSchema),
   getStudentById,
 );
+router.post('/students', celebrate(createStudentSchema), createStudent);
 router.delete(
   '/students/:studentId',
   celebrate(studentIdParamSchema),
   deleteStudent,
 );
-
 router.patch(
   '/students/:studentId',
   celebrate(updateStudentSchema),

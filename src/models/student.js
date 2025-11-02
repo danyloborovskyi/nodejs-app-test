@@ -1,29 +1,17 @@
-import { Schema } from 'mongoose';
-import { model } from 'mongoose';
+import { Schema, model } from 'mongoose';
 
 const studentSchema = new Schema(
   {
-    name: {
-      type: String,
+    name: { type: String, required: true },
+    age: { type: Number, required: true },
+    gender: { type: String, required: true, enum: ['male', 'female', 'other'] },
+    avgMark: { type: Number, required: true },
+    onDuty: { type: Boolean, default: false },
+    // Нова властивість
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
       required: true,
-    },
-    age: {
-      type: Number,
-      required: true,
-    },
-    gender: {
-      type: String,
-      required: true,
-      enum: ['male', 'female', 'other'],
-    },
-    avgMark: {
-      type: Number,
-      required: true,
-    },
-    onDuty: {
-      type: Boolean,
-      required: true,
-      default: false,
     },
   },
   {
